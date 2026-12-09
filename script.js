@@ -3,39 +3,46 @@
 ========================================= */
 
 const CONFIG = {
-  weddingDate: "2026-12-13T08:00:00+07:00",
+  weddingDate: "2026-12-18T08:00:00+07:00",
 
   // GANTI dengan nomor WhatsApp penerima konfirmasi.
   // Gunakan kode negara 62, tanpa tanda + atau angka 0 di depan.
-  whatsappNumber: "6281234567890",
+  whatsappNumber: "6295622387899",
 
   // GANTI dengan link Google Maps lokasi acara.
-  mapUrl: "https://maps.google.com/?q=Nama+Tempat+Acara",
+  mapUrl: "https://maps.app.goo.gl/AEpEJHaKEKM3xK4QA?g_st=aw",
 
   // GANTI dengan nomor rekening yang sebenarnya.
-  accountNumber: "123456789012",
+  accountNumber: "4870845192",
 
   // Nama pemilik rekening.
-  accountOwner: "Nama Pemilik Rekening"
+  accountOwner: "Suci Rahmawati"
 };
 
 
 /* =========================================
    NAMA TAMU DARI LINK UNDANGAN
 ========================================= */
-
-// Contoh link:
-// https://namakamu.github.io/undangan/?to=Keluarga%20Bapak%20Andi
-
 const urlParams = new URLSearchParams(window.location.search);
 const guest = urlParams.get("to");
 
-const guestNameElement = document.getElementById("guestName");
+if (guest) {
+  const guestNameElement = document.getElementById("guestName");
+  const guestNameContent = document.getElementById("guestNameContent");
+  const rsvpNameInput = document.getElementById("rsvpName");
 
-if (guest && guestNameElement) {
-  guestNameElement.textContent = guest;
+  if (guestNameElement) {
+    guestNameElement.textContent = guest;
+  }
+
+  if (guestNameContent) {
+    guestNameContent.textContent = guest;
+  }
+
+  if (rsvpNameInput) {
+    rsvpNameInput.value = guest;
+  }
 }
-
 
 /* =========================================
    PEMBUKAAN AMPLOP
@@ -223,9 +230,14 @@ musicButton.addEventListener("click", () => {
    KONFIRMASI KEHADIRAN VIA WHATSAPP
 ========================================= */
 
-const rsvpForm = document.getElementById("rsvpForm");
 
-rsvpForm.addEventListener("submit", (event) => {
+/* =========================================
+   KONFIRMASI KEHADIRAN VIA WHATSAPP
+========================================= */
+
+const wishForm = document.getElementById("wishForm");
+
+wishForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const name = document.getElementById("rsvpName").value.trim();
@@ -280,7 +292,11 @@ copyButton.addEventListener("click", async () => {
    LINK GOOGLE MAPS
 ========================================= */
 
-document.getElementById("mapButton").href = CONFIG.mapUrl;
+const mapButton = document.querySelector(".map-button");
+
+if (mapButton) {
+  mapButton.href = CONFIG.mapUrl;
+}
 
 
 /* =========================================
@@ -331,7 +347,6 @@ const firebaseConfig = {
 };
 
 const wishesList = document.getElementById("wishesList");
-const wishForm = document.getElementById("wishForm");
 const wishSubmit = document.getElementById("wishSubmit");
 const wishCount = document.getElementById("wishCount");
 
@@ -480,6 +495,11 @@ async function initializeFirebase() {
    KIRIM UCAPAN
 ========================================= */
 
+
+/* =========================================
+   KIRIM UCAPAN
+========================================= */
+
 wishForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -488,7 +508,7 @@ wishForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  const name = document.getElementById("wishName").value.trim();
+  const name = document.getElementById("rsvpName").value.trim();
   const message = document.getElementById("wishMessage").value.trim();
 
   if (!name || !message) {
@@ -507,12 +527,13 @@ wishForm.addEventListener("submit", async (event) => {
   try {
     await addWish(name, message);
 
-    wishForm.reset();
+    // Bersihkan ucapan, tetapi pertahankan nama tamu.
+    document.getElementById("wishMessage").value = "";
 
     wishSubmit.textContent = "Berhasil Dikirim ✓";
 
     setTimeout(() => {
-      wishSubmit.textContent = "Kirim Ucapan";
+      wishSubmit.textContent = "Kirim Konfirmasi & Ucapan";
       wishSubmit.disabled = false;
     }, 2000);
 
@@ -522,10 +543,56 @@ wishForm.addEventListener("submit", async (event) => {
     alert("Ucapan belum berhasil dikirim. Silakan coba kembali.");
 
     wishSubmit.disabled = false;
-    wishSubmit.textContent = "Kirim Ucapan";
+    wishSubmit.textContent = "Kirim Konfirmasi & Ucapan";
   }
 });
 
+
+/* =========================================
+   SAVE THE DATE
+========================================= */
+
+
+/* =========================================
+   SAVE THE DATE
+========================================= */
+
+const saveDateButton = document.getElementById("saveDateButton");
+
+if (saveDateButton) {
+  saveDateButton.addEventListener("click", () => {
+    const calendarEvent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Wedding Invitation//Suci and Daniel//ID",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:suci-daniel-wedding-20261218@example.com",
+      "DTSTAMP:20261209T000000Z",
+      "DTSTART:20261218T010000Z",
+      "DTEND:20261218T090000Z",
+      "SUMMARY:Pernikahan Suci Rahmawati & Daniel",
+      "DESCRIPTION:Save the Date - Pernikahan Suci Rahmawati & Daniel",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([calendarEvent], {
+      type: "text/calendar;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Save-the-Date-Suci-Daniel.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+  });
+}
 
 /* =========================================
    MULAI FIREBASE
