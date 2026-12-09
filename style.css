@@ -1541,3 +1541,96 @@ footer {
         height: 100vh;
     }
 }
+
+
+/* =========================================
+   KELUARGA KAMI
+========================================= */
+
+.family-section .section-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.family-section .section-eyebrow {
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 18px;
+  margin-bottom: 12px;
+}
+
+.family-section .body-text {
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 5px;
+}
+
+.family-section .ornament {
+  font-size: 24px;
+  margin: 18px 0;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+  .family-section .section-title {
+    font-size: 28px;
+  }
+
+  .family-section .section-eyebrow {
+    font-size: 11px;
+  }
+
+  .family-section .body-text {
+    font-size: 17px;
+  }
+}
+
+
+/* SAVE THE DATE */
+.save-date-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 12px 28px;
+  border: 1px solid #6caed6;
+  border-radius: 30px;
+  background: transparent;
+  color: #477f9f;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.save-date-button:hover {
+  background: #6caed6;
+  color: white;
+}
+
+
+/* NOTIFIKASI BERHASIL */
+.success-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translate(-50%, 20px);
+  z-index: 9999;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  padding: 13px 20px;
+  border-radius: 30px;
+  background: #36576d;
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+}
+
+.success-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
