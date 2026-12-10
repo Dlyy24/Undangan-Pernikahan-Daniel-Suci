@@ -337,14 +337,17 @@ function observeSections() {
 // GANTI konfigurasi ini dengan konfigurasi Firebase milikmu.
 // Konfigurasi Firebase Web bukan service-account private key.
 
+
 const firebaseConfig = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
-  projectId: "ISI_PROJECT_ID",
-  storageBucket: "ISI_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "ISI_MESSAGING_SENDER_ID",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyCWotYct_kPA2oBIA4mLcf_wsgaPKmsGLI",
+  authDomain: "testing-undangan-suci.firebaseapp.com",
+  projectId: "testing-undangan-suci",
+  storageBucket: "testing-undangan-suci.firebasestorage.app",
+  messagingSenderId: "131215471469",
+  appId: "1:131215471469:web:c5652832ca175ecabfe064",
+  measurementId: "G-DB4FFZ9MDD"
 };
+
 
 const wishesList = document.getElementById("wishesList");
 const wishSubmit = document.getElementById("wishSubmit");
