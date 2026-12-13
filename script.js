@@ -7,7 +7,7 @@ const CONFIG = {
 
   // GANTI dengan nomor WhatsApp penerima konfirmasi.
   // Gunakan kode negara 62, tanpa tanda + atau angka 0 di depan.
-  whatsappNumber: "62895622387889",
+  whatsappNumber: "62895622387899",
 
   // GANTI dengan link Google Maps lokasi acara.
   mapUrl: "https://maps.app.goo.gl/AEpEJHaKEKM3xK4QA?g_st=aw",
