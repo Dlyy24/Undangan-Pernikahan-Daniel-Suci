@@ -250,7 +250,7 @@ wishForm.addEventListener("submit", (event) => {
   }
 
   const message = `
-Assalamualaikum, saya ingin mengonfirmasi kehadiran pada acara pernikahan Suci Rahmawati & Daniel.
+Assalamualaikum, saya ingin mengonfirmasi kehadiran pada acara pernikahan Daniel Aris W.Z & Suci Rahmawati.
 
 Nama: ${name}
 Konfirmasi: ${attendance}
